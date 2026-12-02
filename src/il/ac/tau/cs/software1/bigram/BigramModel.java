@@ -27,9 +27,9 @@ public class BigramModel {
         mBigramCounts = buildCountsArray(fileName, mVocabulary);
     }
 
-    /////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////
     // Helper methods - already implemented for you. Use them!
-    /////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////
 
     /*
      * Converts a single token (a whitespace-free piece of text from the file)
@@ -79,9 +79,9 @@ public class BigramModel {
         return ELEMENT_NOT_FOUND;
     }
 
-    /////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////
     // Questions 1 - 5: implement these
-    /////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////
 
     /*
      * @post: mVocabulary = prev(mVocabulary)
@@ -174,7 +174,29 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        // TODO: implement
+        BufferedReader vocReader = new BufferedReader(new FileReader(fileName + VOC_FILE_SUFFIX));
+        String firstLine = vocReader.readLine();
+        int vocSize = Integer.parseInt(firstLine.split(" ")[0]);
+        mVocabulary = new String[vocSize];
+        mBigramCounts = new int[vocSize][vocSize];
+        String vocLine;
+        while ((vocLine = vocReader.readLine()) != null) {
+            String[] vocParts = vocLine.split(",", 2);
+            int index = Integer.parseInt(vocParts[0]);
+            mVocabulary[index] = vocParts[1];
+        }
+        vocReader.close();
+
+        BufferedReader countsReader = new BufferedReader(new FileReader(fileName + COUNTS_FILE_SUFFIX));
+        String countsLine;
+        while ((countsLine = countsReader.readLine()) != null) {
+            String[] countsParts = countsLine.split("[,:]");
+            int index1 = Integer.parseInt(countsParts[0]);
+            int index2 = Integer.parseInt(countsParts[1]);
+            int bigramCount = Integer.parseInt(countsParts[2]);
+            mBigramCounts[index1][index2] = bigramCount;
+        }
+        countsReader.close();
     }
 
     /*
@@ -192,10 +214,10 @@ public class BigramModel {
         return false;
     }
 
-    /////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////
     // Queries on the model - already implemented for you.
     // They start working once Questions 1 - 2 are done.
-    /////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////
 
     /*
      * @pre: word is in lowercase
