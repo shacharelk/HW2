@@ -5,6 +5,9 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Locale;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
 
 import javax.swing.plaf.basic.BasicInternalFrameTitlePane.MaximizeAction;
 
@@ -24,9 +27,9 @@ public class BigramModel {
         mBigramCounts = buildCountsArray(fileName, mVocabulary);
     }
 
-    //////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////
     // Helper methods - already implemented for you. Use them!
-    //////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////
 
     /*
      * Converts a single token (a whitespace-free piece of text from the file)
@@ -76,9 +79,9 @@ public class BigramModel {
         return ELEMENT_NOT_FOUND;
     }
 
-    //////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////
     // Questions 1 - 5: implement these
-    //////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////
 
     /*
      * @post: mVocabulary = prev(mVocabulary)
@@ -143,7 +146,28 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        int wordsSum = mVocabulary.length;
+
+        File vocFile = new File(fileName + VOC_FILE_SUFFIX);
+        BufferedWriter vocWriter = new BufferedWriter(new FileWriter(vocFile));
+        vocWriter.write(wordsSum + " words" + System.lineSeparator());
+        for (int i = 0; i < wordsSum; i++) {
+            vocWriter.write(i + "," + mVocabulary[i] + System.lineSeparator());
+        }
+        vocWriter.close();
+
+        File countsFile = new File(fileName + COUNTS_FILE_SUFFIX);
+        BufferedWriter countsWriter = new BufferedWriter(new FileWriter(countsFile));
+        for (int i = 0; i < wordsSum; i++) {
+            for (int j = 0; j < wordsSum; j++) {
+                if (mBigramCounts[i][j] != 0) {
+                    countsWriter.write(i + "," + j + ":" + mBigramCounts[i][j] + System.lineSeparator());
+
+                }
+            }
+        }
+        countsWriter.close();
+
     }
 
     /*
@@ -168,10 +192,10 @@ public class BigramModel {
         return false;
     }
 
-    //////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////
     // Queries on the model - already implemented for you.
     // They start working once Questions 1 - 2 are done.
-    //////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////
 
     /*
      * @pre: word is in lowercase
