@@ -4,11 +4,14 @@ import java.util.Arrays;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.FileAlreadyExistsException;
 import java.util.Locale;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 
+import javax.net.ssl.TrustManager;
+import javax.swing.plaf.TreeUI;
 import javax.swing.plaf.basic.BasicInternalFrameTitlePane.MaximizeAction;
 
 public class BigramModel {
@@ -27,9 +30,9 @@ public class BigramModel {
         mBigramCounts = buildCountsArray(fileName, mVocabulary);
     }
 
-    //////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////
     // Helper methods - already implemented for you. Use them!
-    //////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////
 
     /*
      * Converts a single token (a whitespace-free piece of text from the file)
@@ -79,9 +82,9 @@ public class BigramModel {
         return ELEMENT_NOT_FOUND;
     }
 
-    //////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////
     // Questions 1 - 5: implement these
-    //////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////
 
     /*
      * @post: mVocabulary = prev(mVocabulary)
@@ -210,14 +213,28 @@ public class BigramModel {
      * $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
+        if (sentence.isEmpty()) {
+            return true;
+        }
+        String[] speratedSentence = sentence.split(" ");
+        if (speratedSentence.length == 1) {
+            int index = getWordIndex(speratedSentence[0]);
+            return (index != -1);
+        }
+        for (int i = 0; i < speratedSentence.length - 1; i++) {
+            int pairCount = getBigramCount(speratedSentence[i], speratedSentence[i + 1]);
+            if (pairCount == 0) {
+                return false;
+            }
+        }
+        return true;
+
     }
 
-    //////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////
     // Queries on the model - already implemented for you.
     // They start working once Questions 1 - 2 are done.
-    //////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////
 
     /*
      * @pre: word is in lowercase
