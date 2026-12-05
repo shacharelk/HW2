@@ -4,8 +4,6 @@ import il.ac.tau.cs.software1.core.*;
 import il.ac.tau.cs.software1.inventory.Collectible;
 import il.ac.tau.cs.software1.inventory.InventoryComponent;
 
-import java.io.ObjectInputStream.GetField;
-
 import il.ac.tau.cs.software1.components.ImageComponent;
 import il.ac.tau.cs.software1.math.Vector2;
 
